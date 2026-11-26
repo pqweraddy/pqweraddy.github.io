@@ -31,7 +31,16 @@ export function HeroMorph() {
         logoX: l.left,
         logoCY: l.top + l.height / 2,
         logoW: l.width,
-        end: Math.max(1, hero.offsetHeight - header.offsetHeight),
+        // Finish by the bottom of the page: if the content below the hero is
+        // short, the page can't scroll a full hero height and the name would
+        // otherwise stall short of the logo slot.
+        end: Math.max(
+          1,
+          Math.min(
+            hero.offsetHeight - header.offsetHeight,
+            document.documentElement.scrollHeight - window.innerHeight,
+          ),
+        ),
       };
     };
 
@@ -76,7 +85,11 @@ export function HeroMorph() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     reduced.addEventListener("change", onResize);
+    // Page height feeds `end`; re-measure if content below the hero changes size.
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
     return () => {
+      ro.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
