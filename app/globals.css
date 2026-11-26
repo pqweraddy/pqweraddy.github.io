@@ -31,12 +31,6 @@
   --font-display: var(--font-geist-sans);
 }
 
-/* Always reserve the scrollbar's space, so centred content (header, footer)
-   doesn't shift sideways between pages that scroll and pages that don't. */
-html {
-  scrollbar-gutter: stable;
-}
-
 body {
   color: var(--foreground);
   /* Subtle neon wash behind every page; stays fixed while scrolling. */

@@ -23,7 +23,6 @@ export const site = {
     { icon: "github", label: "GitHub", href: "https://github.com/pqweraddy" },
     { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/paddylee" },
     { icon: "email", label: "Email", href: "mailto:b12902072@csie.ntu.edu.tw" },
-    { icon: "instagram", label: "IG", href: "https://www.instagram.com/paddyyslee" },
   ],
 
   // ---- Home page sections (below the hero) ----

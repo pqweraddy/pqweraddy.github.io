@@ -21,13 +21,6 @@ const icons: Record<Icon, React.ReactNode> = {
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </g>
   ),
-  instagram: (
-    <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </g>
-  ),
 };
 
 export function SocialLinks({ className = "", size = 20 }: { className?: string; size?: number }) {
