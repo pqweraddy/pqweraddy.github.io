@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import About from "@/content/about.mdx";
-import { PageTitle, proseClass } from "@/lib/components";
+import { EducationList, ExperienceList, PageTitle, proseClass } from "@/lib/components";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -9,7 +9,7 @@ export default function AboutPage() {
     <>
       <PageTitle>About</PageTitle>
       <div className={proseClass}>
-        <About />
+        <About components={{ Education: EducationList, Experience: ExperienceList }} />
       </div>
     </>
   );

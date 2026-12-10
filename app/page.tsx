@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/site.config";
 import { getEntries } from "@/lib/content";
-import { EntryList } from "@/lib/components";
+import { EducationList, EntryList, ExperienceList } from "@/lib/components";
 import { SiteFooter, SiteHeader } from "@/lib/chrome";
 import { HeroMorph } from "@/lib/hero-morph";
 
@@ -53,6 +53,12 @@ export default async function Home() {
           <p className="text-lg leading-relaxed">{site.intro}</p>
         </Section>
 
+        {site.experience.length > 0 && (
+          <Section id="experience" title="Experience">
+            <ExperienceList />
+          </Section>
+        )}
+
         {posts.length > 0 && (
           <Section id="posts" title="Posts" more={{ href: "/blog/", label: "More posts" }}>
             <EntryList kind="blog" entries={posts} />
@@ -61,31 +67,7 @@ export default async function Home() {
 
         {site.education.length > 0 && (
           <Section id="education" title="Education">
-            <ul className="space-y-4">
-              {site.education.map((e) => {
-                const body = (
-                  <>
-                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                      <h3 className="text-lg font-semibold tracking-tight">{e.school}</h3>
-                      <span className="font-mono text-xs text-muted">{e.period}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-muted">{e.degree}</p>
-                  </>
-                );
-                const card = "block rounded-xl border border-line bg-background/60 p-5";
-                return (
-                  <li key={e.school + e.period}>
-                    {e.href ? (
-                      <a href={e.href} target="_blank" rel="noreferrer" className={`${card} transition-colors hover:border-accent`}>
-                        {body}
-                      </a>
-                    ) : (
-                      <div className={card}>{body}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+            <EducationList />
           </Section>
         )}
 

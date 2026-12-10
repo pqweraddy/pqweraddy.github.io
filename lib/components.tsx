@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/site.config";
 import { formatDate, type Entry, type Kind, type Meta } from "@/lib/content";
 
 export function PageTitle({ children, sub }: { children: React.ReactNode; sub?: string }) {
@@ -62,3 +63,74 @@ export function EntryHeader({ meta }: { meta: Meta }) {
 }
 
 export const proseClass = "prose prose-lg max-w-none";
+
+type CardItem = {
+  key: string;
+  title: string;
+  org: string;
+  orgHref?: string;
+  period: string;
+  location?: string;
+  current?: boolean;
+  points?: readonly string[];
+};
+
+/** Card list shared by Experience and Education; current entries first, otherwise config order. */
+function CardList({ items }: { items: CardItem[] }) {
+  const sorted = [...items].sort((a, b) => Number(!!b.current) - Number(!!a.current));
+  return (
+    // not-prose: also rendered inside the About page's MDX.
+    <ul className="not-prose my-8 space-y-4">
+      {sorted.map((e) => (
+        <li key={e.key} className="rounded-xl border border-line bg-background/60 p-5 transition-colors hover:border-accent/60">
+          <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <h3 className="text-lg font-semibold tracking-tight text-white">{e.title}</h3>
+            <span className="shrink-0 font-mono text-xs text-muted">{e.period}</span>
+          </div>
+          <p className="mt-1 text-sm text-muted">
+            {e.orgHref ? (
+              <a href={e.orgHref} target="_blank" rel="noreferrer" className="text-accent-2 hover:underline">
+                {e.org}
+              </a>
+            ) : (
+              <span className="text-accent-2">{e.org}</span>
+            )}
+            {e.location && <> · {e.location}</>}
+          </p>
+          {e.points && e.points.length > 0 && (
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed marker:text-accent">
+              {e.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ExperienceList() {
+  return (
+    <CardList
+      items={site.experience.map((e) => ({
+        ...e,
+        key: e.role + e.org + e.period,
+        title: e.role }))}
+    />
+  );
+}
+
+export function EducationList() {
+  return (
+    <CardList
+      items={site.education.map((e) => ({
+        ...e,
+        key: e.school + e.period,
+        title: e.school,
+        org: e.degree,
+        orgHref: e.href,
+      }))}
+    />
+  );
+}

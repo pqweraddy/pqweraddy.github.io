@@ -35,7 +35,7 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-10 text-sm text-muted">
       <span>
-        © {new Date().getFullYear()} {site.name}
+        © {new Date().getFullYear()} {site.name} · Made Possible with Claude
       </span>
       <SocialLinks />
     </footer>
